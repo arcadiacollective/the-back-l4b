@@ -603,7 +603,7 @@ main { position: relative; z-index: 0; }
 .rail { position: absolute; z-index: 2; right: var(--gut); bottom: clamp(1.9rem, 4.4vh, 2.9rem); width: clamp(4rem, 9vw, 9rem); height: 2px; background: rgba(255, 255, 255, 0.16); }
 .rail span { display: block; height: 100%; background: #fff; transform: scaleX(var(--m)); transform-origin: left; }
 @media (min-width: 861px) {
-  .hero .object img, .hero .object video { top: 8.6rem; height: calc(100% - 8.6rem - 7.6rem); }
+  .hero .object img, .hero .object video { top: 5.8rem; height: calc(100% - 5.8rem - 7.6rem); }
   .hero .ghost.sign { font-size: 13.6vw; }
 }
 @media (max-width: 860px) {
@@ -611,10 +611,10 @@ main { position: relative; z-index: 0; }
   .hero .object { margin-bottom: 8.4rem; }
   .intro .label { top: 5.1rem; font-size: 0.72rem; }
   .intro h1 span { position: static; display: block; width: auto; text-align: center; font-size: clamp(1.7rem, 7.6vw, 2.6rem); line-height: 1.04; transform: none; }
-  .intro h1 { position: absolute; z-index: 2; left: 0.5rem; right: 0.5rem; top: 8.3rem; opacity: calc(1 - var(--a) * 1.25); transform: translateY(calc(var(--a) * -1.5rem)); filter: blur(calc(var(--a) * 8px)); }
+  .intro h1 { position: absolute; z-index: 2; left: 0.5rem; right: 0.5rem; top: 6rem; opacity: calc(1 - var(--a) * 1.25); transform: translateY(calc(var(--a) * -1.5rem)); filter: blur(calc(var(--a) * 8px)); }
   .intro h1 span { opacity: 1; filter: none; }
   .intro h1 .hl, .intro h1 .hr { text-align: center; transform: none; }
-  .hero .object img, .hero .object video { top: 7.4rem; height: calc(100% - 7.4rem); }
+  .hero .object img, .hero .object video { top: 5.6rem; height: calc(100% - 5.6rem); }
   .hero .ghost.sign { top: 46%; }
   .call { width: 7.9rem; padding: 0.7rem 0.75rem 0.75rem; border-radius: 16px; }
   .call b { font-size: 1.7rem; margin-top: 0.3rem; } .call span { font-size: 0.8rem; } .call small { font-size: 0.7rem; margin-top: 0.35rem; }
@@ -648,6 +648,46 @@ main { position: relative; z-index: 0; }
 .nav .burger i { left: 0.78rem; right: 0.78rem; } 
 @media (max-width: 1060px) { .nav, .nav.solid { width: calc(100% - 1.5rem); padding: 0 0.5rem 0 1.2rem; } }
 
+/* device pass: very small phones, tablets, and short landscape screens */
+.pick .btn { min-width: 0; }
+.pick .btn > span { min-width: 0; }
+@media (max-width: 370px) {
+  .pick { gap: 0.4rem; }
+  .pick .btn { padding: 0.7rem 0.7rem; }
+  .pick .btn > span { font-size: 0.86rem; gap: 0.25rem; }
+  .pick small { font-size: 0.72rem; }
+  .dockbar { padding: 0.4rem; border-radius: 24px; }
+  .call { width: 6.9rem; padding: 0.6rem 0.6rem 0.65rem; }
+  .call b { font-size: 1.45rem; } .call small { font-size: 0.66rem; }
+  .call[data-i="0"], .call[data-i="2"] { left: 0.35rem; } .call[data-i="1"] { right: 0.35rem; }
+  .call::after, .call::before { display: none; }
+  .nav .mark { letter-spacing: 0.12em; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .call { width: 12.5rem; padding: 1rem 1.1rem; border-radius: 20px; }
+  .call b { font-size: 2.4rem; } .call span { font-size: 0.95rem; } .call small { font-size: 0.86rem; }
+  .call[data-i="0"], .call[data-i="2"] { left: 5%; } .call[data-i="1"] { right: 5%; }
+  .call::after { width: 3rem; }
+  .call[data-i="0"]::before, .call[data-i="2"]::before { left: calc(100% + 3rem); } .call[data-i="1"]::before { right: calc(100% + 3rem); }
+  .intro h1 span { font-size: 3rem; }
+  .hero .object img, .hero .object video { top: 8.4rem; height: calc(100% - 8.4rem); }
+  .hero .ghost.sign { font-size: 15vw; }
+}
+@media (max-height: 520px) {
+  .scrub { height: auto; }
+  .intro { order: -1; margin-bottom: 0.5rem; }
+  .scrub .hero { position: relative; display: flex; flex-direction: column; height: auto; min-height: 0; padding: 5.6rem 1rem 1.5rem; overflow: visible; }
+  .hero .ghost.sign, .rail, .hero .cue { display: none; }
+  .intro h1, .intro h1 span { position: static; display: inline; opacity: 1; filter: none; transform: none; width: auto; font-size: 2.2rem; }
+  .intro h1 { display: block; text-align: center; }
+  .hero .object { position: relative; flex: none; inset: auto; width: 100%; height: 19rem; margin: 0.5rem 0 1rem; transform: none; }
+  .hero .object img, .hero .object video { top: 0; left: 0; width: 100%; height: 100%; transform: none; aspect-ratio: auto; object-fit: contain; }
+  .calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 46rem; margin: 0 auto 1rem; }
+  .call, .call[data-i] { position: relative; inset: auto; width: auto; opacity: 1; visibility: visible; transform: none; filter: none; }
+  .call::before, .call::after { display: none; }
+  .dockbar { position: relative; left: auto; bottom: auto; transform: none; margin: 0 auto; }
+}
+
 .rise { opacity: 0; transform: translateY(1.2rem); transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rise.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -659,10 +699,15 @@ main { position: relative; z-index: 0; }
 .terms { grid-column: 1 / -1; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: 62rem; color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
 .terms b { color: var(--ink); font-weight: 600; }
 /* Arcadia concept-preview bar */
-.pv { position: fixed; z-index: 80; top: 0; left: 0; right: 0; height: 1.75rem; line-height: 1.75rem; margin: 0; padding: 0 1rem; text-align: center; white-space: nowrap; overflow: hidden; background: #fff; color: #000; font-size: 0.75rem; font-weight: 500; }
-.pv a { text-decoration: underline; text-underline-offset: 2px; }
-.nav { top: 1.75rem; }
+.pv { position: fixed; z-index: 80; top: 0; left: 0; right: 0; height: 1.75rem; line-height: 1.75rem; margin: 0; padding: 0 1rem; text-align: center; white-space: nowrap; overflow: hidden; background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: var(--muted); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+.pv a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+.pv a:hover { border-bottom-color: #fff; }
+.nav, .nav.solid { top: calc(1.75rem + 0.6rem); }
 @media (max-width: 560px) { .pv-long { display: none; } }
+@media (max-width: 860px) {
+  .intro h1 { top: 7.6rem; }
+  .hero .object img, .hero .object video { top: 7.2rem; height: calc(100% - 7.2rem); }
+}
 </style>
 </head>
 <body>
@@ -710,7 +755,6 @@ main { position: relative; z-index: 0; }
       <video id="film" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
     </div>
     <div class="intro">
-      <p class="label">Chiropractor &middot; Ormeau &middot; Beenleigh</p>
       <h1><span class="hl">Premium chiropractic</span> <span class="hr">care, simplified.</span></h1>
     </div>
     <ol class="calls" aria-label="At a glance">
